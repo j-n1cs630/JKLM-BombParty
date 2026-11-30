@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>JKLM Prompt searcher</title>
+   <style>
+      body {overflow-y: scroll;
+            height: 900px;
+      }
+      
+   </style>
+</head>
+<body>
+   <button onclick="alert('N1CS630 on JKLM')">Creator</button><br>
+   <button><a style="text-decoration: none; color: black;" href="https://github.com/j-n1cs630/JKLM-BombParty">github main</a></button>
+
+   <h1 style="text-align: center;">JKLM Words searcher</h1><br>
+   <p style="text-align: center;">Type in the syllables, either capslock or not and press enter in your keyboard.<br><b>"__ -s" = short words  "__ -sn" = syllable nique words  "__ -h" = hyphenated words</b></p>
+   
+
+   <div style="text-align: center;">
+   <br><br>
+   <input type="text" style="width: 200px;" id="Sub500-1000_search" placeholder="Sub500 - sub1000 JKLM prompts">
+   <p onclick="checkWord()"></p>   
+   <p id="Sub500-1000_result"></p>
+   
+   <br><hr>
+   <br><br> <input type="text" style="width: 200px;" id="min1-search" placeholder="min. 1 JKLM prompts">
+   <p onclick="checkWord2()"></p>   
+   <p id="min1-result"></p>
+   </div>
+   <script>
+      let words = {
+   	   "ALY": "Found 7 words matching ALY: <b>analyser - analysis - calypso - cyclodialysis - electrocatalysts - halyard - paralysingly</b>",
+         "ALY -h": "Found 5 hyphenated words matching ALY: <b>meta-analyses - meta-analysis - post-apocalyptic - self-analyses - self-analytic</b>",
+   	   "ALY -s": "Found 5 short words matching ALY: <b>bialy - calyx - dealy - paly - vealy</b>",
+         "AML": "Found 4 words matching AML: <b>amla - creamless - dreamlessly - foamlike</b>",
+   	   "AVW": "Found 2 words matching AVW: <b>lavway - lavways</b>",
+   	   "BCH": "Found 2 words matching BCH: <b>subchief - subchord</b>",
+   	   "CCI": "Found 8 words matching CCI: <b>accidental - accidentalnesses - accipiters - coccids - deccies - stiacciato - vaccinations - vaccines</b>",
+         "CTY": "Found 8 words matching CTY: <b>benactyzines - dactylar - dicty - macrodactylies - pterodactyles - syndactyls - tetradactyl - zygodactylous</b>",
+   	   "DF": "Found 3 words matching DF: <b>headfast - mudfish - mudflap</b>",
+   	   "DME": "Found 10 words matching DME: <b>admeasurements - amendments - beadmen - birdmen - embedments - freedmen - landmen - roadmen - rodmen - yardmen</b>",
+   	   "DME -s": "Found 1 short word matching DME: <b>admen</b>",
+   	   "DME -sn": "Found 2 syllable nique words matching DME: <b>oddment- oddments</b>",
+   	   "ELS": "Found 4 words matching ELS: <b>else - counsels - gunsels - wheels</b>",
+   	   "FSK": "Found 6 words matching FSK: <b>calfskin - calfskins - schafskopf - schafskopfen - wolfskin - wolfskins</b>",
+         "GII": "Found 4 words matching GII: congii - hongiing - plagii — wongiing</b>",
+   	   "HW": "Found 4 words matching HW: <b>beachwear - inchworm - peachwoods - thwarting</b>",
+   	   "HW -h": "Found 5 hyphenated words matching HW: <b>north-northwest -  north-northwests - south-southwest - south-southwests - west-northwest</b>",
+   	   "HW -s": "Found 6 short words matching HW: <b>hwan - hwyl - mahwa - mohwa - schwa - shwa</b>",
+   	   "HW -sn": "Found 5 syllable nique words matching MPH: <b>ahwash - gluhwein  mahwas - manhwa - yahwist</b>",
+   	   "ITO": "Found 6 words matching ITO: <b>cohabitors - epitomize - janitors - multitoned - spiritous - traitorism</b>",
+   	   "ITO -h": "Found 8 hyphenated words matching ITO: <b>anti-mosquito - bass-baritone - bass-baritones - co-editor - co-editors - orbito-frontal - pellitory-of-the-wall - pellitories-of-the-wall </b>",
+   	   "ITO -s": "7 Short words matching ITO: <b>niton — cito — bitou — bitos — bito — pitot — piton</b>",
+   	   "IZO": "Found 4 words matching IZO: <b>horizontal - mestizo - vizors</b>",
+   	   "IZO -h": "Found 3 hyphenated words matching IZO: <b>anti-schizophrenic — anti-schizophrenia — paranoid-schizoid</b>",
+   	   "LKL": "Found 5 words matching LKL: <b>chalklike - folkland - folklore - milkless - milklike</b>",
+   	   "LLD": "Found 3 words matching LLD: <b>bulldogs - bulldozes - helldiver</b>",
+   	   "LTA": "Found 5 words matching LTA: <b>consultant - consultas - saltationist - simultaneity - voltaism</b>",
+   	   "LTA -s": " Found 4 short words matching LTA: <b>altar - delta - pelta - volta</b>",
+   	   "LTA -sn": "Found 3 syllable nique words matching LTA: <b>weltanschauungs — weltanschauungen — weltanschauung</b>",
+   	   "MPH": "Found 2 words matching MPH: <b>lymph - oomph</b>",
+   	   "MPH -sn": "Found 3 syllable nique words matching MPH: <b>hmph - pompholyx - woodnymph</b>",
+   	   "MWA": "Found 3 words matching MWA: <b>creamwares - doomwatch - mwah</b>",
+         "OJ": "Found 7 words matching OJ: <b>autojumbles - homojunctions - introjective - koji - photojournalistic - projections - trojan</b>",
+   	   "OJ -sn": "Found 7 syllable nique words matching OJ: <b>dojo - duodenojejunostomies - esophagojejunostomies - hojojutsu - jejunojejunostomies - jojoba - slojd</b>",
+         "SIE -sn": "Syllable nique words matching SIE: <b>klappvisier - quasiequilibrium</b>",
+         "UEF": "Found  words matching UEF: <b>assuefactions - reliquefy - unliquefied</b>",
+         "WST": "Found 5 words matching WST: <b>belowstairs - bowstringed - brewster - drawstrings - throwsters</b>",
+   	   "YMI": "Found 5 words matching YMI: <b>anonymizing - gayming - hyperthymia - rhyming - synonymicons</b>",
+   	   "YMI -sn": "Found 2 syllable nique words matching YMI: <b>polydymites — polydymite</b>",
+      };
+      
+      function checkWord() {
+          let word = document.getElementById("Sub500-1000_search").value.trim().toLowerCase();
+      
+          let found = Object.keys(words).find(
+              key => key.toLowerCase() === word
+          );
+      
+          if (found) {
+              document.getElementById("Sub500-1000_result").innerHTML = words[found];
+          } else {
+              document.getElementById("Sub500-1000_result").innerHTML = "Unavailable, sorry...";
+          }
+      }
+      
+      document.getElementById("Sub500-1000_search").addEventListener("keydown", function(event) {
+          if (event.key === "Enter") {
+              checkWord();
+          }
+      }); 
+      
+      //SECOND INPUT SCRIPT
+      let words2 = {
+   	   "DT": "Found  words matching DT: <b>broadtails - handtowel - midtown</b>",
+      };
+      
+      function checkWord2() {
+          let words = document.getElementById("min1-search").value.trim().toLowerCase();
+      
+          let found = Object.keys(words2).find(
+              key => key.toLowerCase() === word
+          );
+      
+          if (found) {
+              document.getElementById("min1-result").innerHTML = words[found];
+          } else {
+              document.getElementById("min1-result").innerHTML = "Unavailable, sorry...";
+          }
+      }
+      
+      document.getElementById("min1-search").addEventListener("keydown", function(event) {
+          if (event.key === "Enter") {
+              checkWord2();
+          }
+      });    
+   </script>
+</body>
+</html>
