@@ -97,14 +97,14 @@
       };
       
       function checkWord2() {
-          let words = document.getElementById("min1-search").value.trim().toLowerCase();
+          let word = document.getElementById("min1-search").value.trim().toLowerCase();
       
           let found = Object.keys(words2).find(
               key => key.toLowerCase() === word
           );
       
           if (found) {
-              document.getElementById("min1-result").innerHTML = words[found];
+              document.getElementById("min1-result").innerHTML = words2[found];
           } else {
               document.getElementById("min1-result").innerHTML = "Unavailable, sorry...";
           }
